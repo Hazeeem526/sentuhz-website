@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentuhz Tap | Tap to Leave a Google Review</title>
+  <meta name="description" content="Sentuhz Tap NFC products help customers open your Google review page with one tap. Made for cafés, salons, clinics and shops in Malaysia.">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#14213D">
+  <meta property="og:title" content="Sentuhz Tap | Sentuh je, terus review.">
+  <meta property="og:description" content="NFC products that make it easier for customers to leave a Google review.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sentuhz Tap">
+  <meta property="og:locale" content="en_MY">
+  <meta property="og:locale:alternate" content="ms_MY">
+  <link rel="preload" as="image" href="./assets/sentuhz-tap-logo.webp?v=1" type="image/webp">
+  <link rel="preload" as="image" href="./assets/google-review-screen.webp?v=1" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#14213D;
+      --navy-2:#1c2e55;
+      --accent:#4285F4;
+      --accent-soft:#EAF2FE;
+      --accent-text:#1967D2;
+      --gold:#FBBC05;
+      --google-red:#EA4335;
+      --google-green:#34A853;
+      --google-yellow:#FBBC05;
+      --whatsapp:#0F806F;
+      --whatsapp-hover:#0B756B;
+      --white:#fff;
+      --paper:#f8f8f5;
+      --ink-muted:#5d6677;
+      --line:rgba(20,33,61,.12);
+      --shadow:0 22px 70px rgba(20,33,61,.10);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--paper);color:var(--navy);font-family:"Sora",sans-serif;-webkit-font-smoothing:antialiased}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:radial-gradient(rgba(20,33,61,.15) .65px,transparent .65px);background-size:18px 18px;mask-image:linear-gradient(to bottom,#000,transparent 55%);z-index:-1}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    img,svg{display:block;max-width:100%}
+    .container{width:min(1180px,calc(100% - 32px));margin-inline:auto}
+    .skip-link{position:fixed;left:16px;top:16px;padding:11px 16px;background:var(--white);border-radius:10px;transform:translateY(-140%);z-index:100;color:var(--navy);font-weight:700}
+    .skip-link:focus{transform:none}
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(248,248,245,.84);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
+    .site-header.scrolled{border-color:var(--line);box-shadow:0 8px 30px rgba(20,33,61,.06)}
+    .nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:inline-flex;align-items:center;white-space:nowrap}
+    .brand-logo{width:142px;height:auto;max-height:48px;object-fit:contain}
+    .desktop-nav{display:none;align-items:center;gap:25px;font-size:.85rem;font-weight:600;color:var(--ink-muted)}
+    .desktop-nav a{transition:color .2s}
+    .desktop-nav a:hover{color:var(--accent-text)}
+    .nav-actions{display:flex;align-items:center;gap:8px}
+    .lang-toggle{height:44px;min-width:48px;padding:0 13px;border:1px solid var(--line);background:var(--white);color:var(--navy);border-radius:999px;font-size:.75rem;font-weight:800;cursor:pointer;transition:transform .2s,border-color .2s}
+    .lang-toggle:hover{transform:translateY(-1px);border-color:var(--accent)}
+    .nav-cta{display:none}
+    .section{padding:78px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;font-size:.72rem;line-height:1;text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--accent-text)}
+    .eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{letter-spacing:-.055em}
+    h1{font-size:clamp(2.75rem,11vw,6.7rem);line-height:.96;margin-bottom:24px;max-width:900px}
+    h2{font-size:clamp(2.05rem,7vw,4rem);line-height:1.02;margin-bottom:16px}
+    h3{font-size:1.25rem;line-height:1.2}
+    p{line-height:1.75;color:var(--ink-muted)}
+    .section-heading{max-width:690px;margin-bottom:38px}
+    .section-heading p{max-width:580px;margin-bottom:0}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 22px;border-radius:15px;font-size:.9rem;font-weight:800;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+    .button svg{width:18px;height:18px}
+    .button:hover{transform:translateY(-2px)}
+    .button-primary{background:var(--accent);color:var(--white);box-shadow:0 12px 30px rgba(66,133,244,.22)}
+    .button-primary:hover{box-shadow:0 16px 38px rgba(66,133,244,.30);background:#3367D6}
+    .wa-link.button-primary{background:var(--whatsapp);color:var(--white);box-shadow:0 12px 30px rgba(18,140,126,.25)}
+    .wa-link.button-primary:hover{background:var(--whatsapp-hover);box-shadow:0 16px 38px rgba(18,140,126,.34)}
+    .button-light{background:var(--white);color:var(--navy)}
+    .button-outline{border-color:var(--line);background:transparent;color:var(--navy)}
+    .status-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink-muted);font-size:.7rem;font-weight:700;background:rgba(255,255,255,.66)}
+    .status-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--whatsapp)}
+    .hero{padding:54px 0 74px;overflow:hidden}
+    .hero-grid{display:grid;gap:40px;align-items:center}
+    .hero-copy p{font-size:1rem;max-width:610px;margin-bottom:26px}
+    .hero h1 em{font-style:normal;position:relative;white-space:nowrap;background:linear-gradient(90deg,#4285F4 0 38%,#EA4335 38% 58%,#C68100 58% 75%,#34A853 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .hero-note{font-size:.69rem;font-weight:700;color:var(--ink-muted)}
+    .tap-stage{min-height:390px;position:relative;display:grid;place-items:center}
+    .tap-orbit{position:absolute;border:1px solid rgba(66,133,244,.28);border-radius:50%;animation:pulse 3.5s ease-in-out infinite}
+    .tap-orbit.one{width:300px;height:300px}
+    .tap-orbit.two{width:240px;height:240px;animation-delay:.35s;border-color:rgba(234,67,53,.24)}
+    .tap-orbit.three{width:180px;height:180px;animation-delay:.7s;border-color:rgba(52,168,83,.25)}
+    .display-mock{width:220px;aspect-ratio:712/816;background:var(--navy);border-radius:26px 26px 20px 20px;position:relative;z-index:2;box-shadow:0 28px 60px rgba(20,33,61,.24);transform:rotate(-5deg);padding:8px;overflow:hidden}
+    .review-screen{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:19px 19px 14px 14px;transition:opacity .38s ease,transform .48s cubic-bezier(.2,.72,.2,1)}
+    .review-result{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);opacity:0;transform:translateY(14px) scale(.975);object-position:center}
+    .tap-stage.is-detecting .review-form{opacity:0;transform:translateY(-12px) scale(.975)}
+    .tap-stage.is-detecting .review-result{opacity:1;transform:none}
+    .phone-mock{width:114px;height:216px;border:7px solid var(--white);border-radius:25px;position:absolute;right:7%;top:20px;z-index:3;background:var(--paper);box-shadow:0 20px 45px rgba(20,33,61,.18);transform:rotate(8deg);overflow:hidden}
+    .phone-mock::before{content:"";position:absolute;width:38px;height:5px;border-radius:4px;background:var(--navy);top:6px;left:50%;transform:translateX(-50%);z-index:2}
+    .phone-ui{padding:31px 10px 10px;text-align:center}
+    .g-mark{width:27px;height:27px;border:2px solid var(--accent);border-radius:50%;margin:0 auto 13px;display:grid;place-items:center;font-size:.72rem;font-weight:800;color:var(--accent-text)}
+    .phone-line{height:5px;background:#dfe3e9;border-radius:5px;margin:7px auto}
+    .phone-line.short{width:65%}
+    .stars{margin-top:16px;color:var(--gold);font-size:.7rem;letter-spacing:1px}
+    .tap-badge{position:absolute;left:2%;bottom:25px;z-index:4;background:var(--white);color:var(--navy);border:1px solid var(--line);border-radius:15px;padding:11px 14px;box-shadow:var(--shadow);font-size:.65rem;font-weight:800;display:flex;align-items:center;gap:8px;animation:float 4s ease-in-out infinite;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+    .tap-badge span{width:25px;height:25px;background:var(--accent-soft);border-radius:8px;display:grid;place-items:center;color:var(--accent-text)}
+    .tap-badge:hover{border-color:var(--accent);box-shadow:0 18px 42px rgba(20,33,61,.18)}
+    .tap-badge:focus-visible{outline:3px solid rgba(66,133,244,.32);outline-offset:4px}
+    .tap-stage.is-detecting .tap-orbit{animation:ripple-burst .9s cubic-bezier(.2,.72,.24,1) both}
+    .tap-stage.is-detecting .tap-orbit.two{animation-delay:.09s}
+    .tap-stage.is-detecting .tap-orbit.one{animation-delay:.18s}
+    .tap-stage.is-detecting .display-mock{animation:card-confirm .55s ease both}
+    .tap-stage.is-detecting .phone-mock{animation:phone-tap .55s ease both}
+    .tap-stage.is-detecting .tap-badge span{animation:icon-pop .55s ease both}
+    @keyframes pulse{50%{transform:scale(1.045);opacity:.55}}
+    @keyframes float{50%{transform:translateY(-7px)}}
+    @keyframes ripple-burst{0%{transform:scale(.48);opacity:0;border-width:3px}35%{opacity:1}100%{transform:scale(1.18);opacity:0;border-color:var(--accent)}}
+    @keyframes card-confirm{40%{transform:rotate(-5deg) scale(1.035);box-shadow:0 32px 75px rgba(66,133,244,.22)}100%{transform:rotate(-5deg) scale(1)}}
+    @keyframes phone-tap{40%{transform:rotate(3deg) translate(-8px,8px)}100%{transform:rotate(8deg)}}
+    @keyframes icon-pop{50%{transform:scale(1.24);background:var(--accent);color:var(--white)}}
+    .how{background:var(--navy);color:var(--white);position:relative;overflow:hidden}
+    .how::after{content:"";position:absolute;width:420px;height:420px;border:90px solid rgba(255,255,255,.025);border-radius:50%;right:-250px;top:-160px}
+    .how .eyebrow{color:#8AB4F8}
+    .how .section-heading p,.how .step p{color:rgba(255,255,255,.65)}
+    .steps{display:grid;gap:14px;counter-reset:steps}
+    .step{position:relative;counter-increment:steps;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.045);border-radius:var(--radius);padding:24px;min-height:210px;overflow:hidden}
+    .step::before{content:"0" counter(steps);font-size:.7rem;font-weight:800;letter-spacing:.12em;color:#8AB4F8}
+    .step::after{content:"";position:absolute;width:95px;height:95px;border:1px solid rgba(66,133,244,.15);border-radius:50%;right:-40px;top:-40px}
+    .step-icon{width:45px;height:45px;border-radius:14px;background:var(--accent);color:var(--white);display:grid;place-items:center;margin:30px 0 19px}
+    .step:nth-child(2) .step-icon{background:var(--google-red)}
+    .step:nth-child(2)::before{color:#F28B82}
+    .step:nth-child(3) .step-icon{background:var(--google-green)}
+    .step:nth-child(3)::before{color:#81C995}
+    .step-icon svg{width:22px;height:22px}
+    .step h3{margin-bottom:9px}
+    .step p{font-size:.84rem;margin-bottom:0;line-height:1.65}
+    .products{position:relative}
+    .product-grid{display:grid;gap:18px}
+    .product-card{background:var(--white);border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 14px 45px rgba(20,33,61,.06);transition:transform .3s,box-shadow .3s}
+    .product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .product-visual{aspect-ratio:4/3;background:#eef0f2;position:relative;display:grid;place-items:center;overflow:hidden}
+    .product-photo{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+    .product-card:hover .product-photo{transform:scale(1.025)}
+    .product-body{padding:24px}
+    .product-topline{display:flex;align-items:start;justify-content:space-between;gap:16px}
+    .product-body h3{margin-bottom:8px}
+    .product-body p{font-size:.86rem;margin-bottom:20px}
+    .price{white-space:nowrap;font-size:.9rem;font-weight:800;color:var(--accent-text);border:1px dashed rgba(66,133,244,.38);padding:7px 9px;border-radius:10px;background:var(--accent-soft)}
+    .product-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+    .product-meta small{font-size:.69rem;color:var(--ink-muted)}
+    .text-link{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-weight:800;color:var(--navy)}
+    .text-link span{color:var(--accent-text);transition:transform .2s}.text-link:hover span{transform:translateX(3px)}
+    .benefits{padding-top:25px}
+    .benefit-shell{background:#6D5DFB;border-radius:32px;padding:32px 20px;color:var(--white);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+    .benefit-shell::before{content:"";position:absolute;width:330px;height:330px;border:65px solid rgba(255,255,255,.1);border-radius:50%;top:-220px;right:-100px}
+    .benefit-shell .eyebrow{color:var(--white)}
+    .benefit-shell .eyebrow::before{background:var(--white)}
+    .benefit-shell h2{max-width:700px}
+    .benefit-list{display:grid;gap:10px;margin-top:32px;position:relative}
+    .benefit-item{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.97);color:var(--navy);border-radius:18px;padding:18px}
+    .benefit-icon{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-size:.9rem;font-weight:800}
+    .benefit-item:nth-child(2) .benefit-icon{background:#FDECEA;color:#B3261E}
+    .benefit-item:nth-child(3) .benefit-icon{background:#FFF7DA;color:#8A5200}
+    .benefit-item:nth-child(4) .benefit-icon{background:#E8F5EC;color:#137333}
+    .benefit-item h3{font-size:.96rem;margin:2px 0 5px;letter-spacing:-.03em}
+    .benefit-item p{font-size:.74rem;line-height:1.55;margin:0}
+    .use-cases{display:flex;gap:8px;flex-wrap:wrap;margin-top:25px}
+    .use-cases span{padding:8px 11px;border:1px solid rgba(255,255,255,.5);border-radius:999px;font-size:.68rem;font-weight:800}
+    .faq-layout{display:grid;gap:30px}
+    .faq-intro p{max-width:400px}
+    .faq-list{display:grid;gap:10px}
+    details{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:0 18px;transition:border-color .2s}
+    details[open]{border-color:rgba(66,133,244,.45)}
+    summary{list-style:none;cursor:pointer;padding:20px 42px 20px 0;font-size:.88rem;font-weight:800;position:relative;line-height:1.4}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);width:26px;height:26px;background:var(--accent-soft);color:var(--accent-text);border-radius:8px;display:grid;place-items:center;font-size:1rem;transition:transform .25s}
+    details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+    details p{font-size:.8rem;margin:0;padding:0 38px 20px 0;line-height:1.65}
+    .contact{padding-top:30px}
+    .contact-card{background:var(--navy);border-radius:32px;color:var(--white);padding:36px 22px;position:relative;overflow:hidden}
+    .contact-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#4285F4 0 25%,#EA4335 25% 50%,#FBBC05 50% 75%,#34A853 75%)}
+    .contact-card::after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(66,133,244,.25);border-radius:50%;right:-180px;bottom:-180px;box-shadow:0 0 0 45px rgba(234,67,53,.035),0 0 0 90px rgba(52,168,83,.025)}
+    .contact-card h2{max-width:700px;margin-bottom:15px}
+    .contact-card p{color:rgba(255,255,255,.66);max-width:590px}
+    .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+    .social-placeholder{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 15px;border:1px dashed rgba(255,255,255,.28);border-radius:13px;color:rgba(255,255,255,.68);font-size:.76rem;font-weight:700;cursor:not-allowed}
+    .social-placeholder b{color:var(--white)}
+    :where(a,button,summary):focus-visible{outline:3px solid rgba(66,133,244,.40);outline-offset:3px}
+    .button.nav-cta{display:none}
+    .floating-wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:46;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 17px;border-radius:999px;background:var(--whatsapp);color:var(--white);box-shadow:0 14px 38px rgba(18,140,126,.32);font-size:.78rem;font-weight:800;opacity:0;pointer-events:none;transform:translateY(10px);transition:transform .2s,background .2s,opacity .2s}
+    .floating-wa.visible{opacity:1;pointer-events:auto;transform:none}
+    .floating-wa:hover{transform:translateY(-2px);background:var(--whatsapp-hover)}
+    .floating-wa svg{width:18px;height:18px}
+    footer{padding:34px 0 42px}
+    .footer-inner{display:flex;flex-direction:column;gap:16px;align-items:flex-start;color:var(--ink-muted);font-size:.7rem}
+    .footer-inner .brand{color:var(--navy)}
+    .reveal{opacity:1;transform:none}
+    @media (min-width:760px){
+      .container{width:min(1180px,calc(100% - 64px))}
+      .section{padding:110px 0}
+      .desktop-nav{display:flex}
+      .button.nav-cta{display:inline-flex;min-height:42px;padding:0 16px;border-radius:12px;font-size:.78rem}
+      .floating-wa{display:none}
+      .hero{padding:84px 0 100px}.hero-copy p{font-size:1.08rem}.tap-stage{min-height:490px}.display-mock{width:270px}.phone-mock{width:138px;height:260px;right:10%}.tap-orbit.one{width:410px;height:410px}.tap-orbit.two{width:325px;height:325px}.tap-orbit.three{width:240px;height:240px}.tap-badge{left:7%}
+      .steps{grid-template-columns:repeat(3,1fr)}.step{padding:28px;min-height:245px}.product-grid{grid-template-columns:repeat(2,1fr)}.product-body{padding:28px}
+      .benefit-shell{padding:58px}.benefit-list{grid-template-columns:repeat(2,1fr)}.benefit-item{padding:22px}.faq-layout{grid-template-columns:.75fr 1.25fr;gap:80px;align-items:start}.contact-card{padding:65px}.footer-inner{flex-direction:row;align-items:center;justify-content:space-between}
+    }
+    @media (max-width:759px){body{padding-bottom:76px}}
+    @media (min-width:980px){.hero-grid{grid-template-columns:1.12fr .88fr;gap:20px}.hero{min-height:calc(100vh - 74px);display:grid;align-items:center}.tap-stage{min-height:520px}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#main" aria-label="Sentuhz Tap home"><img class="brand-logo" src="./assets/sentuhz-tap-logo.webp?v=1" alt="Sentuhz Tap" width="560" height="195"></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#how" data-en="How it works" data-bm="Cara ia berfungsi">How it works</a>
+        <a href="#products" data-en="Products" data-bm="Produk">Products</a>
+        <a href="#benefits" data-en="Benefits" data-bm="Kelebihan">Benefits</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-toggle" type="button" aria-label="Switch language to Bahasa Melayu" aria-pressed="false">BM</button>
+        <a class="button button-primary nav-cta wa-link" href="https://wa.me/60172349913?text=Hi%20Sentuhz%20Tap%2C%20saya%20berminat%20dengan%20NFC%2FQR%20Google%20review%20untuk%20kedai%20saya.%20Boleh%20share%20harga%20dan%20cara%20order%3F" target="_blank" rel="noopener" data-en="Order now" data-bm="Tempah sekarang">Order now</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow" data-en="One tap. One simple ask." data-bm="Satu sentuhan. Semudah itu.">One tap. One simple ask.</p>
+          <h1><span data-en="Sentuh je," data-bm="Sentuh je,">Sentuh je,</span><br><em data-en="terus review." data-bm="terus review.">terus review.</em></h1>
+          <p data-en="Help customers reach your Google review page in seconds with a simple NFC tap — no app download needed on NFC-enabled phones." data-bm="Bantu pelanggan membuka halaman ulasan Google anda dalam beberapa saat dengan sentuhan NFC — tanpa perlu memuat turun aplikasi pada telefon yang menyokong NFC.">Help customers reach your Google review page in seconds with a simple NFC tap — no app download needed on NFC-enabled phones.</p>
+          <div class="hero-actions">
+            <a class="button button-primary wa-link" href="https://wa.me/60172349913?text=Hi%20Sentuhz%20Tap%2C%20saya%20berminat%20dengan%20NFC%2FQR%20Google%20review%20untuk%20kedai%20saya.%20Boleh%20share%20harga%20dan%20cara%20order%3F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.75 13.96c-.25-.13-1.47-.72-1.7-.81-.23-.08-.4-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08s.89 2.42 1.02 2.58c.12.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.43.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29ZM12.04 2a9.84 9.84 0 0 0-8.43 14.92L2.05 22l5.2-1.51A9.96 9.96 0 1 0 12.04 2Zm0 17.93a8 8 0 0 1-4.08-1.12l-.29-.17-3.08.9.92-3-.19-.31a7.92 7.92 0 1 1 6.72 3.7Z"/></svg>
+              <span data-en="Order on WhatsApp" data-bm="Tempah di WhatsApp">Order on WhatsApp</span>
+            </a>
+            <span class="status-chip" data-en="Direct WhatsApp ordering" data-bm="Tempahan terus di WhatsApp">Direct WhatsApp ordering</span>
+          </div>
+        </div>
+        <div class="tap-stage" id="tap-visual" aria-label="Illustration of tapping a phone on an NFC review display">
+          <div class="tap-orbit one"></div><div class="tap-orbit two"></div><div class="tap-orbit three"></div>
+          <div class="display-mock">
+            <img class="review-screen review-form" src="./assets/google-review-screen.webp?v=1" alt="Google review form ready for a customer to submit" width="712" height="816">
+            <img class="review-screen review-result" src="./assets/google-review-points.webp?v=1" alt="Google confirmation showing points earned after contributing a review" width="707" height="662">
+          </div>
+          <div class="phone-mock"><div class="phone-ui"><div class="g-mark">G</div><div class="phone-line"></div><div class="phone-line short"></div><div class="stars">★★★★★</div></div></div>
+          <button class="tap-badge" type="button" aria-controls="tap-visual" aria-label="Play NFC detection animation"><span aria-hidden="true">⌁</span><b id="detection-label" aria-live="polite" data-en="Tap to detect" data-bm="Cuba sentuh">Tap to detect</b></button>
+        </div>
+      </div>
+    </section>
+    <section class="section how" id="how">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow" data-en="How it works" data-bm="Cara ia berfungsi">How it works</p>
+          <h2 data-en="From tap to review in three steps." data-bm="Dari sentuhan ke ulasan dalam tiga langkah.">From tap to review in three steps.</h2>
+          <p data-en="A direct, simple journey that keeps the focus on your customer’s experience." data-bm="Proses yang mudah dan terus, supaya pelanggan boleh fokus pada pengalaman mereka.">A direct, simple journey that keeps the focus on your customer’s experience.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><div class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5a6 6 0 0 1 0 9M11 5a9.5 9.5 0 0 1 0 14M5 10a2.5 2.5 0 0 1 0 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3 data-en="Tap" data-bm="Sentuh">Tap</h3><p data-en="Customer taps an NFC-enabled phone on the product." data-bm="Pelanggan menyentuh produk dengan telefon yang menyokong NFC.">Customer taps an NFC-enabled phone on the product.</p></article>
+          <article class="step reveal"><div class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3 data-en="Review page opens" data-bm="Halaman ulasan dibuka">Review page opens</h3><p data-en="The phone opens your Google review page in the browser." data-bm="Telefon membuka halaman ulasan Google anda dalam pelayar.">The phone opens your Google review page in the browser.</p></article>
+          <article class="step reveal"><div class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><h3 data-en="Customer submits" data-bm="Pelanggan menghantar ulasan">Customer submits</h3><p data-en="They write and submit their review directly on Google." data-bm="Mereka menulis dan menghantar ulasan terus di Google.">They write and submit their review directly on Google.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section products" id="products">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow" data-en="Products" data-bm="Produk">Products</p>
+          <h2 data-en="Place the prompt where it matters." data-bm="Letakkan paparan di tempat yang sesuai.">Place the prompt where it matters.</h2>
+          <p data-en="Choose a counter display for high visibility or a circular table display for a compact touchpoint." data-bm="Pilih paparan kaunter yang mudah dilihat atau paparan meja bulat yang kompak.">Choose a counter display for high visibility or a circular table display for a compact touchpoint.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-visual"><img class="product-photo" src="./assets/counter-display.webp?v=3" alt="Sentuhz Tap Google review NFC counter display in a café" width="1400" height="1045" loading="eager"></div>
+            <div class="product-body"><div class="product-topline"><div><h3 data-en="NFC Counter Display" data-bm="Paparan Kaunter NFC">NFC Counter Display</h3><p data-en="A freestanding prompt designed for counters and reception areas." data-bm="Paparan berdiri untuk kaunter dan ruang penerimaan.">A freestanding prompt designed for counters and reception areas.</p></div><span class="price" data-en="RM —" data-bm="RM —">RM —</span></div><div class="product-meta"><small data-en="Price to be confirmed" data-bm="Harga akan disahkan">Price to be confirmed</small><a class="text-link wa-link" href="https://wa.me/60172349913?text=Hi%20Sentuhz%20Tap%2C%20saya%20berminat%20dengan%20NFC%2FQR%20Google%20review%20untuk%20kedai%20saya.%20Boleh%20share%20harga%20dan%20cara%20order%3F" target="_blank" rel="noopener"><span data-en="Enquire" data-bm="Tanya">Enquire</span> →</a></div></div>
+          </article>
+          <article class="product-card">
+            <div class="product-visual"><img class="product-photo" src="./assets/table-display.jpg?v=1" alt="Sentuhz Tap circular NFC table display on a wooden table" width="1400" height="933" loading="eager"></div>
+            <div class="product-body"><div class="product-topline"><div><h3 data-en="Circular NFC Table Display" data-bm="Paparan Meja NFC Bulat">Circular NFC Table Display</h3><p data-en="A low-profile circular NFC display for tables, counters and other flat surfaces." data-bm="Paparan NFC bulat dan nipis untuk meja, kaunter dan permukaan rata.">A low-profile circular NFC display for tables, counters and other flat surfaces.</p></div><span class="price">RM —</span></div><div class="product-meta"><small data-en="Price to be confirmed" data-bm="Harga akan disahkan">Price to be confirmed</small><a class="text-link wa-link" href="https://wa.me/60172349913?text=Hi%20Sentuhz%20Tap%2C%20saya%20berminat%20dengan%20NFC%2FQR%20Google%20review%20untuk%20kedai%20saya.%20Boleh%20share%20harga%20dan%20cara%20order%3F" target="_blank" rel="noopener"><span data-en="Enquire" data-bm="Tanya">Enquire</span> →</a></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section benefits" id="benefits">
+      <div class="container"><div class="benefit-shell reveal">
+        <p class="eyebrow" data-en="Why Sentuhz Tap" data-bm="Kenapa Sentuhz Tap">Why Sentuhz Tap</p>
+        <h2 data-en="Less friction. More chances to be heard." data-bm="Lebih mudah. Lebih peluang untuk didengari.">Less friction. More chances to be heard.</h2>
+        <div class="benefit-list">
+          <article class="benefit-item"><span class="benefit-icon">01</span><div><h3 data-en="No app needed" data-bm="Tanpa aplikasi">No app needed</h3><p data-en="Works through the browser on NFC-enabled phones." data-bm="Berfungsi melalui pelayar pada telefon yang menyokong NFC.">Works through the browser on NFC-enabled phones.</p></div></article>
+          <article class="benefit-item"><span class="benefit-icon">02</span><div><h3 data-en="Fast to use" data-bm="Pantas digunakan">Fast to use</h3><p data-en="One tap takes customers straight to the review page." data-bm="Satu sentuhan membawa pelanggan terus ke halaman ulasan.">One tap takes customers straight to the review page.</p></div></article>
+          <article class="benefit-item"><span class="benefit-icon">03</span><div><h3 data-en="Reusable" data-bm="Boleh digunakan semula">Reusable</h3><p data-en="Keep the NFC product ready for your next customer." data-bm="Produk NFC sentiasa sedia untuk pelanggan seterusnya.">Keep the NFC product ready for your next customer.</p></div></article>
+          <article class="benefit-item"><span class="benefit-icon">04</span><div><h3 data-en="Made for everyday business" data-bm="Untuk perniagaan harian">Made for everyday business</h3><p data-en="A simple fit for customer-facing spaces." data-bm="Sesuai untuk ruang perniagaan yang menerima pelanggan.">A simple fit for customer-facing spaces.</p></div></article>
+        </div>
+        <div class="use-cases" aria-label="Suitable business types"><span data-en="Cafés" data-bm="Kafe">Cafés</span><span data-en="Salons" data-bm="Salun">Salons</span><span data-en="Clinics" data-bm="Klinik">Clinics</span><span data-en="Shops" data-bm="Kedai">Shops</span></div>
+      </div></div>
+    </section>
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal"><p class="eyebrow">FAQ</p><h2 data-en="Good to know." data-bm="Perkara yang perlu diketahui.">Good to know.</h2><p data-en="Answers to common questions before you order." data-bm="Jawapan kepada soalan lazim sebelum anda membuat tempahan.">Answers to common questions before you order.</p></div>
+        <div class="faq-list reveal">
+          <details><summary data-en="Which phones are compatible?" data-bm="Telefon mana yang serasi?">Which phones are compatible?</summary><p data-en="The tap function requires an NFC-enabled phone with NFC switched on. Compatibility can vary by phone model and settings, so contact us if you would like to check a specific device." data-bm="Fungsi sentuh memerlukan telefon yang menyokong NFC dan NFC diaktifkan. Keserasian mungkin berbeza mengikut model dan tetapan telefon; hubungi kami untuk menyemak peranti tertentu.">The tap function requires an NFC-enabled phone with NFC switched on. Compatibility can vary by phone model and settings, so contact us if you would like to check a specific device.</p></details>
+          <details><summary data-en="How is setup handled?" data-bm="Bagaimana proses tetapan?">How is setup handled?</summary><p data-en="Setup details will be confirmed with you during your order. You will need the correct Google review link for your business." data-bm="Butiran tetapan akan disahkan semasa tempahan. Anda perlu menyediakan pautan ulasan Google yang betul untuk perniagaan anda.">Setup details will be confirmed with you during your order. You will need the correct Google review link for your business.</p></details>
+          <details><summary data-en="What are the delivery options?" data-bm="Apakah pilihan penghantaran?">What are the delivery options?</summary><p data-en="Delivery area, method, fee and timeframe will be confirmed on WhatsApp before your order is finalised." data-bm="Kawasan, kaedah, caj dan tempoh penghantaran akan disahkan melalui WhatsApp sebelum tempahan dimuktamadkan.">Delivery area, method, fee and timeframe will be confirmed on WhatsApp before your order is finalised.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="section contact" id="contact">
+      <div class="container"><div class="contact-card reveal">
+        <p class="eyebrow" data-en="Get in touch" data-bm="Hubungi kami">Get in touch</p>
+        <h2 data-en="Ready to make reviews easier?" data-bm="Sedia untuk memudahkan proses ulasan?">Ready to make reviews easier?</h2>
+        <p data-en="Message Sentuhz Tap to ask about products, setup and delivery." data-bm="Hubungi Sentuhz Tap untuk bertanya tentang produk, tetapan dan penghantaran.">Message Sentuhz Tap to ask about products, setup and delivery.</p>
+        <div class="contact-actions">
+          <a class="button button-primary wa-link" href="https://wa.me/60172349913?text=Hi%20Sentuhz%20Tap%2C%20saya%20berminat%20dengan%20NFC%2FQR%20Google%20review%20untuk%20kedai%20saya.%20Boleh%20share%20harga%20dan%20cara%20order%3F" target="_blank" rel="noopener"><span data-en="Order on WhatsApp" data-bm="Tempah di WhatsApp">Order on WhatsApp</span> ↗</a>
+          <span class="social-placeholder" aria-label="Instagram handle placeholder"><b>Instagram</b> @handle</span>
+          <span class="social-placeholder" aria-label="TikTok handle placeholder"><b>TikTok</b> @handle</span>
+        </div>
+      </div></div>
+    </section>
+  </main>
+  <a class="floating-wa" href="https://wa.me/60172349913?text=Hi%20Sentuhz%20Tap%2C%20saya%20berminat%20dengan%20NFC%2FQR%20Google%20review%20untuk%20kedai%20saya.%20Boleh%20share%20harga%20dan%20cara%20order%3F" target="_blank" rel="noopener" aria-label="Order Sentuhz Tap products on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.75 13.96c-.25-.13-1.47-.72-1.7-.81-.23-.08-.4-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08s.89 2.42 1.02 2.58c.12.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.43.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29ZM12.04 2a9.84 9.84 0 0 0-8.43 14.92L2.05 22l5.2-1.51A9.96 9.96 0 1 0 12.04 2Zm0 17.93a8 8 0 0 1-4.08-1.12l-.29-.17-3.08.9.92-3-.19-.31a7.92 7.92 0 1 1 6.72 3.7Z"/></svg>
+    <span data-en="WhatsApp" data-bm="WhatsApp">WhatsApp</span>
+  </a>
+  <footer><div class="container footer-inner"><a class="brand" href="#main" aria-label="Sentuhz Tap home"><img class="brand-logo" src="./assets/sentuhz-tap-logo.webp?v=1" alt="Sentuhz Tap" width="560" height="195" loading="lazy"></a><span>© <span id="year"></span> Sentuhz Tap. <span data-en="All rights reserved." data-bm="Hak cipta terpelihara.">All rights reserved.</span></span></div></footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.querySelector('.lang-toggle');
+      const translated = document.querySelectorAll('[data-en][data-bm]');
+
+      toggle.addEventListener('click', () => {
+        const next = root.lang === 'en' ? 'bm' : 'en';
+        root.lang = next === 'bm' ? 'ms' : 'en';
+        translated.forEach((element) => {
+          element.textContent = element.dataset[next];
+        });
+        const isBM = next === 'bm';
+        toggle.textContent = isBM ? 'EN' : 'BM';
+        toggle.setAttribute('aria-pressed', String(isBM));
+        toggle.setAttribute('aria-label', isBM ? 'Tukar kepada bahasa Inggeris' : 'Switch language to Bahasa Melayu');
+        document.title = isBM
+          ? 'Sentuhz Tap | Sentuh untuk Beri Ulasan Google'
+          : 'Sentuhz Tap | Tap to Leave a Google Review';
+      });
+
+      const header = document.querySelector('.site-header');
+      const floatingWa = document.querySelector('.floating-wa');
+      const updateScrollUI = () => {
+        header.classList.toggle('scrolled', window.scrollY > 12);
+        floatingWa.classList.toggle('visible', window.scrollY > window.innerHeight * 0.65);
+      };
+      updateScrollUI();
+      window.addEventListener('scroll', updateScrollUI, { passive:true });
+      window.addEventListener('resize', updateScrollUI, { passive:true });
+
+      const detectButton = document.querySelector('.tap-badge');
+      const tapVisual = document.getElementById('tap-visual');
+      const detectionLabel = document.getElementById('detection-label');
+      let detectionTimer;
+      detectButton.addEventListener('click', () => {
+        window.clearTimeout(detectionTimer);
+        tapVisual.classList.remove('is-detecting');
+        void tapVisual.offsetWidth;
+        tapVisual.classList.add('is-detecting');
+        const isBM = root.lang === 'ms';
+        detectionLabel.textContent = isBM ? 'Sentuhan dikesan!' : 'Tap detected!';
+        detectButton.setAttribute('aria-label', isBM ? 'Animasi sentuhan NFC sedang dimainkan' : 'NFC detection animation playing');
+        detectionTimer = window.setTimeout(() => {
+          tapVisual.classList.remove('is-detecting');
+          const currentlyBM = root.lang === 'ms';
+          detectionLabel.textContent = detectionLabel.dataset[currentlyBM ? 'bm' : 'en'];
+          detectButton.setAttribute('aria-label', currentlyBM ? 'Mainkan animasi pengesanan NFC' : 'Play NFC detection animation');
+        }, 2600);
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
