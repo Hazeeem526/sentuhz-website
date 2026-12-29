@@ -94,18 +94,20 @@
     .tap-orbit.one{width:300px;height:300px}
     .tap-orbit.two{width:240px;height:240px;animation-delay:.35s;border-color:rgba(234,67,53,.24)}
     .tap-orbit.three{width:180px;height:180px;animation-delay:.7s;border-color:rgba(52,168,83,.25)}
-    .display-mock{width:220px;aspect-ratio:712/816;background:var(--navy);border-radius:26px 26px 20px 20px;position:relative;z-index:2;box-shadow:0 28px 60px rgba(20,33,61,.24);transform:rotate(-5deg);padding:8px;overflow:hidden}
-    .review-screen{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:19px 19px 14px 14px;transition:opacity .38s ease,transform .48s cubic-bezier(.2,.72,.2,1)}
-    .review-result{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);opacity:0;transform:translateY(14px) scale(.975);object-position:center}
-    .tap-stage.is-detecting .review-form{opacity:0;transform:translateY(-12px) scale(.975)}
-    .tap-stage.is-detecting .review-result{opacity:1;transform:none}
-    .phone-mock{width:114px;height:216px;border:7px solid var(--white);border-radius:25px;position:absolute;right:7%;top:20px;z-index:3;background:var(--paper);box-shadow:0 20px 45px rgba(20,33,61,.18);transform:rotate(8deg);overflow:hidden}
-    .phone-mock::before{content:"";position:absolute;width:38px;height:5px;border-radius:4px;background:var(--navy);top:6px;left:50%;transform:translateX(-50%);z-index:2}
-    .phone-ui{padding:31px 10px 10px;text-align:center}
-    .g-mark{width:27px;height:27px;border:2px solid var(--accent);border-radius:50%;margin:0 auto 13px;display:grid;place-items:center;font-size:.72rem;font-weight:800;color:var(--accent-text)}
-    .phone-line{height:5px;background:#dfe3e9;border-radius:5px;margin:7px auto}
-    .phone-line.short{width:65%}
-    .stars{margin-top:16px;color:var(--gold);font-size:.7rem;letter-spacing:1px}
+    .nfc-products{width:250px;height:275px;position:relative;z-index:2;transform:translateX(-22px)}
+    .nfc-product{position:absolute;margin:0;background:transparent;overflow:visible;transition:transform .48s cubic-bezier(.2,.72,.2,1)}
+    .nfc-product img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 18px 20px rgba(20,33,61,.20))}
+    .nfc-counter{width:178px;height:218px;left:0;top:0;transform:rotate(-5deg)}
+    .nfc-circle{width:150px;height:112px;right:-4px;bottom:8px;transform:rotate(6deg)}
+    .product-chip{position:absolute;z-index:3;left:12px;top:12px;display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--navy);font-size:.56rem;font-weight:800;box-shadow:0 6px 16px rgba(20,33,61,.12);backdrop-filter:blur(6px)}
+    .product-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--google-green)}
+    .phone-mock{width:132px;height:252px;border:7px solid var(--navy);border-radius:27px;position:absolute;right:3%;top:10px;z-index:4;background:var(--navy);box-shadow:0 22px 48px rgba(20,33,61,.25);transform:rotate(8deg);overflow:hidden;transition:transform .55s cubic-bezier(.2,.72,.2,1)}
+    .phone-mock::before{content:"";position:absolute;width:39px;height:8px;border-radius:0 0 7px 7px;background:var(--navy);top:0;left:50%;transform:translateX(-50%);z-index:5}
+    .phone-screen{position:absolute;inset:2px;border-radius:19px;overflow:hidden;background:var(--white)}
+    .phone-review{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:top;transition:opacity .38s ease,transform .48s cubic-bezier(.2,.72,.2,1)}
+    .phone-result{opacity:0;transform:translateY(14px) scale(.975);object-position:center}
+    .tap-stage.is-detecting .phone-form{opacity:0;transform:translateY(-12px) scale(.975)}
+    .tap-stage.is-detecting .phone-result{opacity:1;transform:none}
     .tap-badge{position:absolute;left:2%;bottom:25px;z-index:4;background:var(--white);color:var(--navy);border:1px solid var(--line);border-radius:15px;padding:11px 14px;box-shadow:var(--shadow);font-size:.65rem;font-weight:800;display:flex;align-items:center;gap:8px;animation:float 4s ease-in-out infinite;cursor:pointer;transition:border-color .2s,box-shadow .2s}
     .tap-badge span{width:25px;height:25px;background:var(--accent-soft);border-radius:8px;display:grid;place-items:center;color:var(--accent-text)}
     .tap-badge:hover{border-color:var(--accent);box-shadow:0 18px 42px rgba(20,33,61,.18)}
@@ -113,14 +115,18 @@
     .tap-stage.is-detecting .tap-orbit{animation:ripple-burst .9s cubic-bezier(.2,.72,.24,1) both}
     .tap-stage.is-detecting .tap-orbit.two{animation-delay:.09s}
     .tap-stage.is-detecting .tap-orbit.one{animation-delay:.18s}
-    .tap-stage.is-detecting .display-mock{animation:card-confirm .55s ease both}
-    .tap-stage.is-detecting .phone-mock{animation:phone-tap .55s ease both}
+    .tap-stage.is-detecting.tap-counter .nfc-counter{animation:counter-confirm .62s ease both}
+    .tap-stage.is-detecting.tap-circle .nfc-circle{animation:circle-confirm .62s ease both}
+    .tap-stage.is-detecting.tap-counter .phone-mock{animation:phone-tap-counter .62s ease both}
+    .tap-stage.is-detecting.tap-circle .phone-mock{animation:phone-tap-circle .62s ease both}
     .tap-stage.is-detecting .tap-badge span{animation:icon-pop .55s ease both}
     @keyframes pulse{50%{transform:scale(1.045);opacity:.55}}
     @keyframes float{50%{transform:translateY(-7px)}}
     @keyframes ripple-burst{0%{transform:scale(.48);opacity:0;border-width:3px}35%{opacity:1}100%{transform:scale(1.18);opacity:0;border-color:var(--accent)}}
-    @keyframes card-confirm{40%{transform:rotate(-5deg) scale(1.035);box-shadow:0 32px 75px rgba(66,133,244,.22)}100%{transform:rotate(-5deg) scale(1)}}
-    @keyframes phone-tap{40%{transform:rotate(3deg) translate(-8px,8px)}100%{transform:rotate(8deg)}}
+    @keyframes counter-confirm{40%{transform:rotate(-5deg) scale(1.055)}100%{transform:rotate(-5deg) scale(1)}}
+    @keyframes circle-confirm{40%{transform:rotate(3deg) scale(1.08)}100%{transform:rotate(6deg) scale(1)}}
+    @keyframes phone-tap-counter{40%{transform:rotate(0deg) translate(-40px,22px)}100%{transform:rotate(8deg)}}
+    @keyframes phone-tap-circle{40%{transform:rotate(3deg) translate(-26px,76px)}100%{transform:rotate(8deg)}}
     @keyframes icon-pop{50%{transform:scale(1.24);background:var(--accent);color:var(--white)}}
     .how{background:var(--navy);color:var(--white);position:relative;overflow:hidden}
     .how::after{content:"";position:absolute;width:420px;height:420px;border:90px solid rgba(255,255,255,.025);border-radius:50%;right:-250px;top:-160px}
@@ -205,7 +211,7 @@
       .desktop-nav{display:flex}
       .button.nav-cta{display:inline-flex;min-height:42px;padding:0 16px;border-radius:12px;font-size:.78rem}
       .floating-wa{display:none}
-      .hero{padding:84px 0 100px}.hero-copy p{font-size:1.08rem}.tap-stage{min-height:490px}.display-mock{width:270px}.phone-mock{width:138px;height:260px;right:10%}.tap-orbit.one{width:410px;height:410px}.tap-orbit.two{width:325px;height:325px}.tap-orbit.three{width:240px;height:240px}.tap-badge{left:7%}
+      .hero{padding:84px 0 100px}.hero-copy p{font-size:1.08rem}.tap-stage{min-height:490px}.nfc-products{width:310px;height:335px;transform:translateX(-28px)}.nfc-counter{width:218px;height:270px}.nfc-circle{width:185px;height:140px}.phone-mock{width:158px;height:300px;right:4%}.tap-orbit.one{width:410px;height:410px}.tap-orbit.two{width:325px;height:325px}.tap-orbit.three{width:240px;height:240px}.tap-badge{left:7%}
       .steps{grid-template-columns:repeat(3,1fr)}.step{padding:28px;min-height:245px}.product-grid{grid-template-columns:repeat(2,1fr)}.product-body{padding:28px}
       .benefit-shell{padding:58px}.benefit-list{grid-template-columns:repeat(2,1fr)}.benefit-item{padding:22px}.faq-layout{grid-template-columns:.75fr 1.25fr;gap:80px;align-items:start}.contact-card{padding:65px}.footer-inner{flex-direction:row;align-items:center;justify-content:space-between}
     }
@@ -248,12 +254,23 @@
         </div>
         <div class="tap-stage" id="tap-visual" aria-label="Illustration of tapping a phone on an NFC review display">
           <div class="tap-orbit one"></div><div class="tap-orbit two"></div><div class="tap-orbit three"></div>
-          <div class="display-mock">
-            <img class="review-screen review-form" src="./assets/google-review-screen.webp?v=1" alt="Google review form ready for a customer to submit" width="712" height="816">
-            <img class="review-screen review-result" src="./assets/google-review-points.webp?v=1" alt="Google confirmation showing points earned after contributing a review" width="707" height="662">
+          <div class="nfc-products" aria-label="Sentuhz Tap NFC counter display and circular NFC table tag">
+            <figure class="nfc-product nfc-counter">
+              <img src="./assets/counter-display-transparent.webp?v=1" alt="Sentuhz Tap NFC Google review counter display" width="838" height="923">
+              <span class="product-chip" data-en="Counter display" data-bm="Paparan kaunter">Counter display</span>
+            </figure>
+            <figure class="nfc-product nfc-circle">
+              <img src="./assets/table-display-transparent.webp?v=1" alt="Sentuhz Tap circular NFC Google review table tag" width="900" height="670">
+              <span class="product-chip" data-en="Circular NFC" data-bm="NFC bulat">Circular NFC</span>
+            </figure>
           </div>
-          <div class="phone-mock"><div class="phone-ui"><div class="g-mark">G</div><div class="phone-line"></div><div class="phone-line short"></div><div class="stars">★★★★★</div></div></div>
-          <button class="tap-badge" type="button" aria-controls="tap-visual" aria-label="Play NFC detection animation"><span aria-hidden="true">⌁</span><b id="detection-label" aria-live="polite" data-en="Tap to detect" data-bm="Cuba sentuh">Tap to detect</b></button>
+          <div class="phone-mock" aria-label="Phone showing a Google review page">
+            <div class="phone-screen">
+              <img class="phone-review phone-form" src="./assets/google-review-screen.webp?v=1" alt="Google review form ready for a customer to submit" width="712" height="816">
+              <img class="phone-review phone-result" src="./assets/google-review-points.webp?v=1" alt="Google confirmation shown after contributing a review" width="707" height="662">
+            </div>
+          </div>
+          <button class="tap-badge" type="button" aria-controls="tap-visual" aria-label="Play NFC tap-to-review animation"><span aria-hidden="true">⌁</span><b id="detection-label" aria-live="polite" data-en="Tap to review" data-bm="Sentuh untuk ulasan">Tap to review</b></button>
         </div>
       </div>
     </section>
@@ -368,17 +385,20 @@
       let detectionTimer;
       detectButton.addEventListener('click', () => {
         window.clearTimeout(detectionTimer);
-        tapVisual.classList.remove('is-detecting');
+        tapVisual.classList.remove('is-detecting', 'tap-counter', 'tap-circle');
         void tapVisual.offsetWidth;
-        tapVisual.classList.add('is-detecting');
+        const target = Math.random() < 0.5 ? 'tap-counter' : 'tap-circle';
+        tapVisual.classList.add('is-detecting', target);
         const isBM = root.lang === 'ms';
-        detectionLabel.textContent = isBM ? 'Sentuhan dikesan!' : 'Tap detected!';
+        detectionLabel.textContent = target === 'tap-counter'
+          ? (isBM ? 'Paparan kaunter dikesan!' : 'Counter display detected!')
+          : (isBM ? 'NFC bulat dikesan!' : 'Circular NFC detected!');
         detectButton.setAttribute('aria-label', isBM ? 'Animasi sentuhan NFC sedang dimainkan' : 'NFC detection animation playing');
         detectionTimer = window.setTimeout(() => {
-          tapVisual.classList.remove('is-detecting');
+          tapVisual.classList.remove('is-detecting', 'tap-counter', 'tap-circle');
           const currentlyBM = root.lang === 'ms';
           detectionLabel.textContent = detectionLabel.dataset[currentlyBM ? 'bm' : 'en'];
-          detectButton.setAttribute('aria-label', currentlyBM ? 'Mainkan animasi pengesanan NFC' : 'Play NFC detection animation');
+          detectButton.setAttribute('aria-label', currentlyBM ? 'Mainkan animasi sentuh untuk ulasan' : 'Play NFC tap-to-review animation');
         }, 2600);
       });
 
